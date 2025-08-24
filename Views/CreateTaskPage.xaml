@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaskFlow.Views.CreateTaskPage"
+             Title="Nova Tarefa">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Entry x:Name="TitleEntry" Placeholder="Título"/>
+        <Editor x:Name="DescriptionEditor" Placeholder="Descrição" HeightRequest="100"/>
+        <DatePicker x:Name="DueDatePicker"/>
+        <Picker x:Name="PriorityPicker" Title="Prioridade">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Low</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>High</x:String>
+                    <x:String>Urgent</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+
+        <Button Text="Salvar" Clicked="OnSaveClicked"/>
+        <Button Text="Cancelar" Clicked="OnCancelClicked"/>
+    </StackLayout>
+</ContentPage>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaskFlow.Views.DashboardPage"
+             Title="Dashboard"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <StackLayout Spacing="10">
+                <Label Text="TaskFlow" 
+                       FontSize="28" 
+                       FontAttributes="Bold"
+                       TextColor="Black" />
+                <Label Text="Gerencie suas tarefas de forma eficiente" 
+                       FontSize="16"
+                       TextColor="Gray" />
+            </StackLayout>
+
+            <!-- Stats -->
+            <Grid RowSpacing="10" ColumnSpacing="10">
+                <Frame Grid.Column="0" Grid.Row="0" BackgroundColor="LightBlue" Padding="15" CornerRadius="15">
+                    <StackLayout>
+                        <Label Text="{Binding Tasks.Count}" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Total" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" Grid.Row="0" BackgroundColor="LightGreen" Padding="15" CornerRadius="15">
+                    <StackLayout>
+                        <Label Text="{Binding CompletedTasksCount}" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Concluídas" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Column="0" Grid.Row="1" BackgroundColor="Orange" Padding="15" CornerRadius="15">
+                    <StackLayout>
+                        <Label Text="{Binding PendingTasksCount}" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Pendentes" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" Grid.Row="1" BackgroundColor="Red" Padding="15" CornerRadius="15">
+                    <StackLayout>
+                        <Label Text="{Binding OverdueTasksCount}" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Atrasadas" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Buttons -->
+            <Button Text="➕ Nova Tarefa" Clicked="OnCreateTaskClicked"/>
+            <Button Text="📋 Ver Todas as Tarefas" Clicked="OnViewTasksClicked"/>
+            <Button Text="⚙️ Configurações" Clicked="OnSettingsClicked"/>
+
+            <!-- Recent Tasks -->
+            <Label Text="Tarefas Recentes" FontSize="18" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding RecentTasks}" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" CornerRadius="10" Margin="5" BorderColor="LightGray">
+                            <StackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding DueDate, StringFormat='{0:dd/MM/yyyy}'}" FontSize="12"/>
+                                <Label Text="{Binding Priority}" FontSize="12"/>
+                            </StackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
